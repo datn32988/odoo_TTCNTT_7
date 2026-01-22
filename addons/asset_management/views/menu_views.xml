@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Menu chính -->
+        <menuitem id="menu_asset_root"
+                  name="Quản lý Tài sản"
+                  sequence="60"
+                  web_icon="asset_management,static/description/icon.png"/>
+
+        <!-- Menu Tài sản -->
+        <menuitem id="menu_asset_asset"
+                  name="Tài sản"
+                  parent="menu_asset_root"
+                  sequence="10"/>
+
+        <!-- Action cho Tài sản -->
+        <record id="action_asset" model="ir.actions.act_window">
+            <field name="name">Tài sản</field>
+            <field name="res_model">asset.asset</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_asset_asset_all"
+                  name="Tất cả tài sản"
+                  parent="menu_asset_asset"
+                  action="action_asset"
+                  sequence="10"/>
+
+        <!-- Action cho Loại tài sản -->
+        <record id="action_asset_category" model="ir.actions.act_window">
+            <field name="name">Loại tài sản</field>
+            <field name="res_model">asset.category</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_asset_category"
+                  name="Loại tài sản"
+                  parent="menu_asset_asset"
+                  action="action_asset_category"
+                  sequence="20"/>
+
+        <!-- Menu Khấu hao -->
+        <menuitem id="menu_asset_depreciation"
+                  name="Khấu hao"
+                  parent="menu_asset_root"
+                  sequence="20"/>
+
+        <!-- Action cho Khấu hao -->
+        <record id="action_asset_depreciation" model="ir.actions.act_window">
+            <field name="name">Lịch sử khấu hao</field>
+            <field name="res_model">asset.depreciation</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_this_month': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Chưa có bản ghi khấu hao nào
+                </p>
+                <p>
+                    Khấu hao sẽ được tự động tạo hàng tháng bởi hệ thống.
+                    Bạn cũng có thể tạo thủ công bằng cách nhấn nút "Tạo".
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_asset_depreciation_all"
+                  name="Lịch sử khấu hao"
+                  parent="menu_asset_depreciation"
+                  action="action_asset_depreciation"
+                  sequence="10"/>
+
+        <!-- Menu Báo cáo -->
+        <menuitem id="menu_asset_reporting"
+                  name="Báo cáo"
+                  parent="menu_asset_root"
+                  sequence="90"/>
+
+    </data>
+</odoo>

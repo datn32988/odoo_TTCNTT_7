@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_financial_monthly">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <h2>BÁO CÁO TÀI CHÍNH THÁNG 
+                                <span t-esc="doc.month"/>/<span t-esc="doc.year"/>
+                            </h2>
+                            <p>Ngày lập: <span t-esc="doc.report_date"/></p>
+                        </div>
+                        <div class="col-xs-6 text-right">
+                            <h3>Mã báo cáo: <span t-esc="doc.name"/></h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>I. TỔNG QUAN CHI PHÍ</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Khoản mục</th>
+                                <th>Số tiền (VNĐ)</th>
+                                <th>Tỷ trọng (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Chi phí tài sản</td>
+                                <td class="text-right">
+                                    <span t-esc="'{:,.0f}'.format(doc.total_asset_cost)"/>
+                                </td>
+                                <td class="text-right">
+                                    <span t-esc="'{:.1f}'.format(doc.asset_cost_percentage)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Chi phí lương</td>
+                                <td class="text-right">
+                                    <span t-esc="'{:,.0f}'.format(doc.total_salary_cost)"/>
+                                </td>
+                                <td class="text-right">
+                                    <span t-esc="'{:.1f}'.format(doc.salary_cost_percentage)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Khấu hao</td>
+                                <td class="text-right">
+                                    <span t-esc="'{:,.0f}'.format(doc.total_depreciation)"/>
+                                </td>
+                                <td>-</td>
+                            </tr>
+                            <tr class="total">
+                                <td><strong>TỔNG CHI PHÍ</strong></td>
+                                <td class="text-right">
+                                    <strong>
+                                        <span t-esc="'{:,.0f}'.format(doc.total_financial_cost)"/>
+                                    </strong>
+                                </td>
+                                <td class="text-right">100%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="section">
+                    <h3>II. THỐNG KÊ TÀI SẢN</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Chỉ số</th>
+                                <th>Số lượng</th>
+                                <th>Giá trị (VNĐ)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tài sản mua mới</td>
+                                <td class="text-center">
+                                    <span t-esc="doc.new_assets_count"/>
+                                </td>
+                                <td class="text-right">
+                                    <span t-esc="'{:,.0f}'.format(doc.new_assets_value)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Tài sản thanh lý</td>
+                                <td class="text-center">
+                                    <span t-esc="doc.disposed_assets_count"/>
+                                </td>
+                                <td class="text-right">
+                                    <span t-esc="'{:,.0f}'.format(doc.disposed_assets_value)"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="section">
+                    <h3>III. CHI TIẾT THEO PHÒNG BAN</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Phòng ban</th>
+                                <th>Chi phí tài sản</th>
+                                <th>Chi phí lương</th>
+                                <th>Tổng chi phí</th>
+                                <th>Ngân sách</th>
+                                <th>Chênh lệch</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="doc.department_line_ids" t-as="line">
+                                <tr>
+                                    <td><span t-esc="line.department_id.name"/></td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.0f}'.format(line.asset_cost)"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.0f}'.format(line.salary_cost)"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.0f}'.format(line.total_cost)"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.0f}'.format(line.budget)"/>
+                                    </td>
+                                    <td class="text-right"
+                                        t-att-class="'text-danger' if line.variance &lt; 0 else 'text-success'">
+                                        <span t-esc="'{:,.0f}'.format(line.variance)"/>
+                                    </td>
+
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="section">
+                    <h3>IV. KẾT LUẬN VÀ ĐỀ XUẤT</h3>
+                    <div class="conclusion">
+                        <p><strong>Kết luận:</strong></p>
+                        <p t-esc="doc.conclusion"/>
+                    </div>
+                    <div class="recommendations">
+                        <p><strong>Đề xuất:</strong></p>
+                        <p t-esc="doc.recommendations"/>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <div class="row">
+                        <div class="col-xs-4 text-center">
+                            <p><strong>Người lập báo cáo</strong></p>
+                            <p>(Ký, ghi rõ họ tên)</p>
+                        </div>
+                        <div class="col-xs-4 text-center">
+                            <p><strong>Trưởng phòng Tài chính</strong></p>
+                            <p>(Ký, ghi rõ họ tên)</p>
+                        </div>
+                        <div class="col-xs-4 text-center">
+                            <p><strong>Giám đốc</strong></p>
+                            <p>(Ký, ghi rõ họ tên)</p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

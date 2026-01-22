@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view cho Kiểm toán tài sản -->
+        <record id="view_asset_audit_tree" model="ir.ui.view">
+            <field name="name">asset.audit.tree</field>
+            <field name="model">asset.audit</field>
+            <field name="arch" type="xml">
+                <tree string="Kiểm toán tài sản">
+                    <field name="name"/>
+                    <field name="audit_date"/>
+                    <field name="auditor_id"/>
+                    <field name="department_id"/>
+                    <field name="audit_type"/>
+                    <field name="total_assets"/>
+                    <field name="verified_assets"/>
+                    <field name="verification_rate" widget="percentage"/>
+                    <field name="state" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view cho Kiểm toán tài sản -->
+        <record id="view_asset_audit_form" model="ir.ui.view">
+            <field name="name">asset.audit.form</field>
+            <field name="model">asset.audit</field>
+            <field name="arch" type="xml">
+                <form string="Kiểm toán tài sản">
+                    <header>
+                        <button name="action_start_audit" string="Bắt đầu kiểm toán" type="object" class="btn-primary" states="draft"/>
+                        <button name="action_complete_audit" string="Hoàn thành" type="object" class="btn-primary" states="in_progress"/>
+                        <button name="action_approve" string="Phê duyệt" type="object" class="btn-primary" states="completed"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,completed,approved"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="audit_date"/>
+                                <field name="auditor_id"/>
+                                <field name="department_id"/>
+                            </group>
+                            <group>
+                                <field name="audit_type"/>
+                                <field name="state"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Tổng quan">
+                                <group>
+                                    <group string="Thống kê">
+                                        <field name="total_assets" readonly="1"/>
+                                        <field name="verified_assets" readonly="1"/>
+                                        <field name="missing_assets" readonly="1"/>
+                                        <field name="damaged_assets" readonly="1"/>
+                                        <field name="verification_rate" widget="percentage" readonly="1"/>
+                                    </group>
+                                    <group string="Thông tin khác">
+                                        <field name="findings" nolabel="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Chi tiết kiểm toán" attrs="{'invisible': [('state', '=', 'draft')]}">
+                                <field name="audit_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="asset_id"/>
+                                        <field name="expected_location"/>
+                                        <field name="expected_user"/>
+                                        <field name="actual_location"/>
+                                        <field name="actual_user"/>
+                                        <field name="status"/>
+                                        <field name="condition"/>
+                                        <field name="notes"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Kết quả">
+                                <field name="recommendations" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_asset_audit" model="ir.actions.act_window">
+            <field name="name">Kiểm toán tài sản</field>
+            <field name="res_model">asset.audit</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo kiểm toán tài sản mới
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

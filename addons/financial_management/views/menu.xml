@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+    <menuitem 
+        id="menu_financial_management_root" 
+        name="Quản lý Tài chính" 
+        sequence="10"/>
+
+        <menuitem 
+            id="menu_budget_management" 
+            name="Ngân sách" 
+            parent="menu_financial_management_root" 
+            sequence="10"/>
+
+        <menuitem 
+            id="menu_capital_budget" 
+            name="Ngân sách vốn" 
+            parent="menu_budget_management" 
+            action="action_capital_budget"
+            sequence="10"/>
+
+        <menuitem 
+            id="menu_audit_management" 
+            name="Kiểm toán" 
+            parent="menu_financial_management_root" 
+            sequence="20"/>
+
+        <menuitem 
+            id="menu_asset_audit" 
+            name="Kiểm toán tài sản" 
+            parent="menu_audit_management" 
+            action="action_asset_audit"
+            sequence="10"/>
+
+        <menuitem 
+            id="menu_financial_reports" 
+            name="Báo cáo" 
+            parent="menu_financial_management_root" 
+            sequence="30"/>
+
+        <menuitem 
+            id="menu_monthly_financial_report" 
+            name="Báo cáo tài chính hàng tháng" 
+            parent="menu_financial_reports" 
+            action="action_monthly_financial_report"
+            sequence="10"/>
+
+        <menuitem 
+            id="menu_budget_variance_report" 
+            name="Báo cáo chênh lệch ngân sách"
+            parent="menu_financial_reports"
+            action="action_budget_variance_report"
+            sequence="20"/>
+
+        <menuitem 
+            id="menu_financial_dashboard" 
+            name="Dashboard Tài chính" 
+            parent="menu_financial_management_root" 
+            action="action_financial_dashboard"
+            sequence="1"/>
+
+        <menuitem 
+            id="menu_financial_config" 
+            name="Cấu hình" 
+            parent="menu_financial_management_root" 
+            sequence="100"/>
+
+    </data>
+</odoo>

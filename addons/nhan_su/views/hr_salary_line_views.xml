@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree view -->
+    <record id="view_hr_salary_tree" model="ir.ui.view">
+        <field name="name">hr.salary.tree</field>
+        <field name="model">hr.employee.salary</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="employee_id"/>
+                <field name="basic_salary"/>
+                <field name="total_salary"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_hr_salary_form" model="ir.ui.view">
+        <field name="name">hr.salary.form</field>
+        <field name="model">hr.employee.salary</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="basic_salary"/>
+                        <field name="total_salary"/>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION (QUAN TRỌNG NHẤT) -->
+    <record id="action_hr_salary" model="ir.actions.act_window">
+        <field name="name">Lương nhân viên</field>
+        <field name="res_model">hr.employee.salary</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

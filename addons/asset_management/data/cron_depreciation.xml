@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">  <!-- Đổi thành 0 để có thể cập nhật -->
+        <record id="ir_cron_asset_depreciation" model="ir.cron">
+            <field name="name">Khấu hao tài sản tự động</field>
+            <field name="model_id" ref="model_asset_depreciation"/>
+            <field name="state">code</field>
+            <field name="code">
+                model = env['asset.depreciation']
+                result = model.auto_calculate_depreciation()
+            </field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="True"/>
+            <!-- Chạy vào ngày 1 hàng tháng lúc 2:00 sáng -->
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-01 02:00:00')"/>
+        </record>
+    </data>
+</odoo>

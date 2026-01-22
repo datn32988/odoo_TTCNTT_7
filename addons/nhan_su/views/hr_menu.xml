@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================= MENU ROOT ================= -->
+    <menuitem id="menu_hr_root"
+              name="Quản lý nhân sự"
+              sequence="10"/>
+
+    <!-- ================= DANH MỤC ================= -->
+    <menuitem id="menu_hr_master"
+              name="Danh mục"
+              parent="menu_hr_root"
+              sequence="1"/>
+
+    <!-- Phòng ban -->
+    <menuitem id="menu_hr_department"
+              name="Phòng ban"
+              parent="menu_hr_master"
+              action="action_hr_department"/>
+
+    <!-- Chức vụ -->
+    <menuitem id="menu_hr_job"
+              name="Chức vụ"
+              parent="menu_hr_master"
+              action="action_hr_job"/>
+
+    <!-- Quy tắc lương -->
+    <menuitem id="menu_hr_salary_rule"
+              name="Quy tắc lương"
+              parent="menu_hr_master"
+              action="action_hr_salary_rule"/>
+
+    <!-- ================= NGHIỆP VỤ ================= -->
+    <menuitem id="menu_hr_operation"
+              name="Nghiệp vụ"
+              parent="menu_hr_root"
+              sequence="2"/>
+
+    <!-- Nhân viên -->
+    <menuitem id="menu_hr_employee"
+              name="Nhân viên"
+              parent="menu_hr_operation"
+              action="action_hr_employee"/>
+
+    <!-- Hợp đồng -->
+    <menuitem id="menu_hr_contract"
+              name="Hợp đồng"
+              parent="menu_hr_operation"
+              action="action_hr_contract"/>
+
+    <!-- Lương nhân viên -->
+    <menuitem id="menu_hr_salary"
+              name="Lương nhân viên"
+              parent="menu_hr_operation"
+              action="action_hr_salary"/>
+
+    <!-- Nghỉ phép -->
+    <menuitem id="menu_hr_leave"
+              name="Nghỉ phép"
+              parent="menu_hr_operation"
+              action="action_hr_leave"/>
+
+    <!-- Nghỉ việc -->
+    <menuitem id="menu_hr_resignation"
+              name="Nghỉ việc"
+              parent="menu_hr_operation"
+              action="action_hr_resignation"/>
+
+</odoo>

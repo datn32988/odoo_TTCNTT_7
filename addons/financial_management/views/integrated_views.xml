@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Dashboard View -->
+        <record id="view_financial_dashboard_form" model="ir.ui.view">
+            <field name="name">financial.dashboard.form</field>
+            <field name="model">financial.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Dashboard Tài chính">
+                    <sheet>
+                        <div class="container">
+                            <!-- Row 1: Key Metrics -->
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Tổng giá trị tài sản</h5>
+                                            <h2 class="card-text text-primary">
+                                                <field name="total_assets_value" widget="monetary"/>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Tổng lương tháng</h5>
+                                            <h2 class="card-text text-success">
+                                                <field name="total_monthly_salary" widget="monetary"/>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Tỷ lệ sử dụng ngân sách</h5>
+                                            <h2 class="card-text text-warning">
+                                                <field name="budget_utilization" widget="percentage"/>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Số ngân sách vượt</h5>
+                                            <h2 class="card-text text-danger">
+                                                <field name="budget_overrun_count"/>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 2: Charts -->
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title">Phân bổ chi phí theo phòng ban</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- Chart sẽ được thêm bằng JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title">Xu hướng chi phí</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- Chart sẽ được thêm bằng JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 3: Recent Activities -->
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title">Hoạt động gần đây</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- Recent activities sẽ được hiển thị ở đây -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action cho Dashboard -->
+        <record id="action_financial_dashboard" model="ir.actions.act_window">
+            <field name="name">Dashboard Tài chính</field>
+            <field name="res_model">financial.dashboard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_financial_dashboard_form"/>
+            <field name="res_id">1</field>
+            <field name="target">current</field>
+            <field name="context">{'form_view_ref': 'financial_management.view_financial_dashboard_form'}</field>
+        </record>
+    </data>
+</odoo>

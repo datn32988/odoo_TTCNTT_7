@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_hr_department" model="ir.actions.act_window">
+        <field name="name">Phòng ban</field>
+        <field name="res_model">hr.department</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_hr_job" model="ir.actions.act_window">
+        <field name="name">Chức vụ</field>
+        <field name="res_model">hr.job</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Các action khác -->
+
+</odoo>

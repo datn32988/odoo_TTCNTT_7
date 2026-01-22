@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view -->
+        <record id="view_asset_category_tree" model="ir.ui.view">
+            <field name="name">asset.category.tree</field>
+            <field name="model">asset.category</field>
+            <field name="arch" type="xml">
+                <tree string="Loại tài sản">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="depreciation_rate"/>
+                    <field name="asset_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view -->
+        <record id="view_asset_category_form" model="ir.ui.view">
+            <field name="name">asset.category.form</field>
+            <field name="model">asset.category</field>
+            <field name="arch" type="xml">
+                <form string="Loại tài sản">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_assets"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-cubes">
+                                <field name="asset_count" widget="statinfo" string="Tài sản"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                            </group>
+                            <group>
+                                <field name="depreciation_rate"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="Mô tả về loại tài sản này..."/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view -->
+        <record id="view_asset_category_search" model="ir.ui.view">
+            <field name="name">asset.category.search</field>
+            <field name="model">asset.category</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm loại tài sản">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <filter string="Đang sử dụng" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Đã lưu trữ" name="inactive" domain="[('active', '=', False)]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Tỷ lệ khấu hao" name="group_rate" context="{'group_by': 'depreciation_rate'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_asset_category" model="ir.actions.act_window">
+            <field name="name">Loại tài sản</field>
+            <field name="res_model">asset.category</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo loại tài sản mới
+                </p>
+                <p>
+                    Thiết lập các loại tài sản và tỷ lệ khấu hao cho từng loại.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

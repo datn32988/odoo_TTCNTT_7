@@ -1,2 +1,10 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_nhan_vien,nhan_vien.nhan_vien,model_nhan_vien,base.group_user,1,1,1,1
+
+access_hr_department,hr.department,model_hr_department,base.group_user,1,1,1,1
+access_hr_job,hr.job,model_hr_job,base.group_user,1,1,1,1
+access_hr_employee,hr.employee,model_hr_employee,base.group_user,1,1,1,1
+access_hr_contract,hr.contract,model_hr_contract,base.group_user,1,1,1,1
+access_hr_employee_salary,hr.employee.salary,model_hr_employee_salary,base.group_user,1,1,1,1
+access_hr_leave,hr.leave,model_hr_leave,base.group_user,1,1,1,1
+access_hr_resignation,hr.resignation,model_hr_resignation,base.group_user,1,1,1,1
+access_hr_salary_rule,hr.salary.rule,model_hr_salary_rule,base.group_user,1,1,1,1

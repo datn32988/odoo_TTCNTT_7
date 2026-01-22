@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view -->
+        <record id="view_asset_tree" model="ir.ui.view">
+            <field name="name">asset.asset.tree</field>
+            <field name="model">asset.asset</field>
+            <field name="arch" type="xml">
+                <tree string="Tài sản" decoration-muted="state=='disposed'" decoration-danger="state=='broken'">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="purchase_date"/>
+                    <field name="purchase_price" sum="Tổng giá mua"/>
+                    <field name="current_value" sum="Tổng giá trị hiện tại"/>
+                    <field name="employee_id"/>
+                    <field name="location"/>
+                    <field name="state" widget="badge"
+                           decoration-success="state=='active'"
+                           decoration-info="state=='maintenance'"
+                           decoration-warning="state=='broken'"
+                           decoration-muted="state=='disposed'"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view -->
+        <record id="view_asset_form" model="ir.ui.view">
+            <field name="name">asset.asset.form</field>
+            <field name="model">asset.asset</field>
+            <field name="arch" type="xml">
+                <form string="Tài sản">
+                    <header>
+                        <button name="action_activate" string="Kích hoạt" type="object"
+                                states="draft" class="oe_highlight"/>
+                        <button name="action_maintenance" string="Bảo trì" type="object"
+                                states="active,broken"/>
+                        <button name="action_broken" string="Báo hỏng" type="object"
+                                states="active,maintenance"/>
+                        <button name="action_back_to_active" string="Hoạt động lại" type="object"
+                                states="maintenance,broken" class="oe_highlight"/>
+                        <button name="action_dispose" string="Thanh lý" type="object"
+                                states="draft,active,maintenance,broken"
+                                confirm="Bạn có chắc muốn thanh lý tài sản này?"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,active,disposed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Tên tài sản..."/>
+                            </h1>
+                            <h3>
+                                <field name="code" placeholder="Mã tài sản..."/>
+                            </h3>
+                        </div>
+                        <group>
+                            <group string="Thông tin cơ bản">
+                                <field name="category_id" options="{'no_create': True}"/>
+                                <field name="purchase_date"/>
+                                <field name="purchase_price"/>
+                                <field name="age_months" readonly="1"/>
+                            </group>
+                            <group string="Khấu hao">
+                                <field name="depreciation_rate" readonly="1"/>
+                                <field name="total_depreciation" readonly="1"/>
+                                <field name="current_value" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Người sử dụng">
+                                <field name="employee_id"/>
+                                <field name="department_id" readonly="1"/>
+                                <field name="location"/>
+                            </group>
+                            <group string="Thanh lý" attrs="{'invisible': [('state', '!=', 'disposed')]}">
+                                <field name="disposal_date"/>
+                                <field name="disposal_price"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Mô tả">
+                                <field name="description" placeholder="Mô tả chi tiết về tài sản..."/>
+                            </page>
+                            <page string="Lý do thanh lý" attrs="{'invisible': [('state', '!=', 'disposed')]}">
+                                <field name="disposal_reason" placeholder="Ghi rõ lý do thanh lý..."/>
+                            </page>
+                            <page string="Lịch sử khấu hao">
+                                <field name="depreciation_ids" readonly="1">
+                                    <tree>
+                                        <field name="depreciation_date"/>
+                                        <field name="rate"/>
+                                        <field name="value_before"/>
+                                        <field name="amount"/>
+                                        <field name="value_after"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Kanban view -->
+        <record id="view_asset_kanban" model="ir.ui.view">
+            <field name="name">asset.asset.kanban</field>
+            <field name="model">asset.asset</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="current_value"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <strong><field name="code"/> - <field name="name"/></strong>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <field name="category_id"/>
+                                    </div>
+                                    <div class="col-6 text-right">
+                                        <field name="state" widget="label_selection"
+                                               options="{'classes': {'active': 'success', 'maintenance': 'info', 'broken': 'warning', 'disposed': 'default'}}"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        Giá trị: <field name="current_value"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Search view -->
+        <record id="view_asset_search" model="ir.ui.view">
+            <field name="name">asset.asset.search</field>
+            <field name="model">asset.asset</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm tài sản">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="category_id"/>
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="location"/>
+                    <filter string="Nháp" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Đang sử dụng" name="active" domain="[('state', '=', 'active')]"/>
+                    <filter string="Bảo trì" name="maintenance" domain="[('state', '=', 'maintenance')]"/>
+                    <filter string="Hỏng" name="broken" domain="[('state', '=', 'broken')]"/>
+                    <filter string="Đã thanh lý" name="disposed" domain="[('state', '=', 'disposed')]"/>
+                    <separator/>
+                    <filter string="Có người dùng" name="has_employee" domain="[('employee_id', '!=', False)]"/>
+                    <filter string="Chưa gán" name="no_employee" domain="[('employee_id', '=', False)]"/>
+                    <separator/>
+                    <filter string="Mua trong tháng" name="this_month"
+                            domain="[('purchase_date', '&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d')),
+                                     ('purchase_date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Loại tài sản" name="group_category" context="{'group_by': 'category_id'}"/>
+                        <filter string="Trạng thái" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Người sử dụng" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                        <filter string="Phòng ban" name="group_department" context="{'group_by': 'department_id'}"/>
+                        <filter string="Tháng mua" name="group_purchase_month" context="{'group_by': 'purchase_date:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_asset" model="ir.actions.act_window">
+            <field name="name">Tài sản</field>
+            <field name="res_model">asset.asset</field>
+            <field name="view_mode">tree,kanban,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo tài sản mới
+                </p>
+                <p>
+                    Thêm tài sản mới vào hệ thống để theo dõi và quản lý.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

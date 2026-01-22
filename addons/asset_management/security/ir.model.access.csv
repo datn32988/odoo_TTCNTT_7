@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_asset_category_all,asset.category all,model_asset_category,base.group_user,1,1,1,1
+access_asset_asset_all,asset.asset all,model_asset_asset,base.group_user,1,1,1,1
+access_asset_depreciation_all,asset.depreciation all,model_asset_depreciation,base.group_user,1,1,1,1

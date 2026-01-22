@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view cho Ngân sách vốn -->
+        <record id="view_capital_budget_tree" model="ir.ui.view">
+            <field name="name">capital.budget.tree</field>
+            <field name="model">capital.budget</field>
+            <field name="arch" type="xml">
+                <tree string="Ngân sách vốn" decoration-info="state=='draft'" decoration-warning="state=='submitted'" decoration-success="state=='approved'">
+                    <field name="name"/>
+                    <field name="year"/>
+                    <field name="month"/>
+                    <field name="department_id"/>
+                    <field name="total_budget" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                    <field name="total_actual_expense" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                    <field name="total_variance" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                    <field name="total_usage_rate" widget="percentage"/>
+                    <field name="state" widget="badge" decoration-success="state=='approved'" decoration-warning="state=='submitted'" decoration-danger="state=='rejected'"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view cho Ngân sách vốn -->
+        <record id="view_capital_budget_form" model="ir.ui.view">
+            <field name="name">capital.budget.form</field>
+            <field name="model">capital.budget</field>
+            <field name="arch" type="xml">
+                <form string="Ngân sách vốn">
+                    <header>
+                        <button name="action_submit" string="Gửi duyệt" type="object" class="btn-primary" states="draft"/>
+                        <button name="action_approve" string="Duyệt" type="object" class="btn-primary" states="submitted"/>
+                        <button name="action_reject" string="Từ chối" type="object" states="submitted"/>
+                        <button name="action_close" string="Đóng" type="object" states="approved"/>
+                        <button name="action_reopen" string="Mở lại" type="object" states="closed"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,rejected,closed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_report" type="object" class="oe_stat_button" icon="fa-bar-chart">
+                                <div class="o_stat_info">
+                                    <field name="budget_achievement_rate" widget="percentpie"/>
+                                    <span class="o_stat_text">Đạt ngân sách</span>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                            <div class="o_priority">
+                                <field name="state" widget="priority"/>
+                            </div>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="year"/>
+                                <field name="month"/>
+                                <field name="department_id"/>
+                            </group>
+                            <group>
+                                <field name="state"/>
+                                <field name="report_date"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Ngân sách">
+                                <group>
+                                    <group string="Ngân sách">
+                                        <field name="asset_budget" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                        <field name="salary_budget" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                        <field name="other_budget" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                        <field name="total_budget" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                    </group>
+                                    <group string="Thực tế">
+                                        <field name="actual_asset_expense" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                        <field name="actual_salary_expense" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                        <field name="actual_other_expense" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                        <field name="total_actual_expense" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                    </group>
+                                </group>
+                                
+                                <group>
+                                    <group string="Chênh lệch">
+                                        <field name="asset_variance" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                        <field name="salary_variance" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                        <field name="other_variance" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                        <field name="total_variance" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                                    </group>
+                                    <group string="Tỷ lệ sử dụng">
+                                        <field name="asset_usage_rate" widget="percentage" readonly="1"/>
+                                        <field name="salary_usage_rate" widget="percentage" readonly="1"/>
+                                        <field name="total_usage_rate" widget="percentage" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Chi tiết">
+                                <field name="note" nolabel="1"/>
+                            </page>
+                            
+                            <page string="Theo dõi">
+                                <div class="o_chatter">
+                                    <field name="message_ids" widget="mail_thread"/>
+                                    <field name="activity_ids" widget="mail_activity"/>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view -->
+        <record id="view_capital_budget_search" model="ir.ui.view">
+             <field name="name">capital.budget.search</field>
+                <field name="model">capital.budget</field>
+                <field name="arch" type="xml">
+                    <search string="Tìm kiếm Ngân sách">
+                        <field name="name"/>
+                        <field name="year"/>
+
+                        <filter name="current_year"
+                                string="Năm hiện tại"
+                                domain="[('year', '=', context_today().year)]"/>
+                    </search>
+                </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_capital_budget" model="ir.actions.act_window">
+            <field name="name">Ngân sách vốn</field>
+            <field name="res_model">capital.budget</field>
+            <field name="view_mode">tree,form,kanban,pivot,graph</field>
+            <field name="search_view_id" ref="view_capital_budget_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo ngân sách vốn mới
+                </p>
+            </field>
+        </record>
+
+        <!-- Kanban view -->
+        <record id="view_capital_budget_kanban" model="ir.ui.view">
+            <field name="name">capital.budget.kanban</field>
+            <field name="model">capital.budget</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="total_budget"/>
+                    <field name="total_usage_rate"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </div>
+                                <div class="o_kanban_record_subtitle">
+                                    <field name="department_id"/>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="o_kanban_record_bottom_left">
+                                        <field name="state" widget="badge"/>
+                                    </div>
+                                    <div class="o_kanban_record_bottom_right">
+                                        <field name="total_usage_rate" widget="progressbar" options="{'editable': false, 'edit_max': 100}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+    </data>
+</odoo>

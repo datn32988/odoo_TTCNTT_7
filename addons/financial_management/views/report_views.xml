@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view cho Báo cáo tài chính hàng tháng -->
+        <record id="view_monthly_financial_report_tree" model="ir.ui.view">
+            <field name="name">monthly.financial.report.tree</field>
+            <field name="model">monthly.financial.report</field>
+            <field name="arch" type="xml">
+                <tree string="Báo cáo tài chính">
+                    <field name="name"/>
+                    <field name="year"/>
+                    <field name="month"/>
+                    <field name="report_date"/>
+                    <field name="total_financial_cost" widget="monetary"/>
+                    <field name="budget_achievement_rate" widget="percentage"/>
+                    <field name="state" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view cho Báo cáo tài chính hàng tháng -->
+        <record id="view_monthly_financial_report_form" model="ir.ui.view">
+            <field name="name">monthly.financial.report.form</field>
+            <field name="model">monthly.financial.report</field>
+            <field name="arch" type="xml">
+                <form string="Báo cáo Tài chính Hàng tháng">
+                    <header>
+                        <button name="action_generate_report" string="Tạo báo cáo" type="object" class="btn-primary" states="draft"/>
+                        <button name="action_export_pdf" string="Xuất PDF" type="object" states="generated,reviewed,approved"/>
+                        <button name="action_send_email" string="Gửi email" type="object" states="approved"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="year"/>
+                                <field name="month"/>
+                                <field name="report_date"/>
+                            </group>
+                            <group>
+                                <field name="state"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Tổng quan">
+                                <group>
+                                    <group string="Chi phí">
+                                        <field name="total_asset_cost" widget="monetary" readonly="1"/>
+                                        <field name="total_salary_cost" widget="monetary" readonly="1"/>
+                                        <field name="total_depreciation" widget="monetary" readonly="1"/>
+                                        <field name="total_disposal_value" widget="monetary" readonly="1"/>
+                                        <field name="total_financial_cost" widget="monetary" readonly="1"/>
+                                    </group>
+                                    <group string="So với ngân sách">
+                                        <field name="budget_variance" widget="monetary" readonly="1"/>
+                                        <field name="budget_achievement_rate" widget="percentage" readonly="1"/>
+                                    </group>
+                                </group>
+                                
+                                <group>
+                                    <group string="Tài sản">
+                                        <field name="new_assets_count" readonly="1"/>
+                                        <field name="new_assets_value" widget="monetary" readonly="1"/>
+                                        <field name="disposed_assets_count" readonly="1"/>
+                                        <field name="disposed_assets_value" widget="monetary" readonly="1"/>
+                                    </group>
+                                    <group string="Nhân sự">
+                                        <field name="employee_count" readonly="1"/>
+                                        <field name="total_salary_paid" widget="monetary" readonly="1"/>
+                                        <field name="avg_salary" widget="monetary" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Theo phòng ban">
+                                <field name="department_line_ids">
+                                    <tree>
+                                        <field name="department_id"/>
+                                        <field name="asset_cost" widget="monetary"/>
+                                        <field name="salary_cost" widget="monetary"/>
+                                        <field name="total_cost" widget="monetary"/>
+                                        <field name="budget" widget="monetary"/>
+                                        <field name="variance" widget="monetary"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Phân tích">
+                                <group>
+                                    <group>
+                                        <field name="asset_cost_percentage" widget="percentage" readonly="1"/>
+                                        <field name="salary_cost_percentage" widget="percentage" readonly="1"/>
+                                    </group>
+                                </group>
+                                <separator string="Biểu đồ phân bổ chi phí"/>
+                                <div>
+                                    <field name="asset_cost_percentage" widget="percentpie"/>
+                                    <field name="salary_cost_percentage" widget="percentpie"/>
+                                </div>
+                            </page>
+                            
+                            <page string="Kết luận">
+                                <field name="conclusion" nolabel="1"/>
+                                <field name="recommendations" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Pivot view -->
+        <record id="view_monthly_financial_report_pivot" model="ir.ui.view">
+            <field name="name">monthly.financial.report.pivot</field>
+            <field name="model">monthly.financial.report</field>
+            <field name="arch" type="xml">
+                <pivot string="Phân tích Báo cáo Tài chính">
+                    <field name="year" type="row"/>
+                    <field name="month" type="row"/>
+                    <field name="department_id" type="row"/>
+                    <field name="total_asset_cost" type="measure"/>
+                    <field name="total_salary_cost" type="measure"/>
+                    <field name="total_financial_cost" type="measure"/>
+                    <field name="budget_achievement_rate" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_monthly_financial_report" model="ir.actions.act_window">
+            <field name="name">Báo cáo Tài chính Hàng tháng</field>
+            <field name="res_model">monthly.financial.report</field>
+            <field name="view_mode">tree,form,pivot,graph</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo báo cáo tài chính mới
+                </p>
+            </field>
+        </record>
+
+        <record id="action_budget_variance_report" model="ir.actions.act_window">
+            <field name="name">Báo cáo Chênh lệch Ngân sách</field>
+            <field name="res_model">capital.budget</field>
+            <field name="view_mode">pivot,graph,tree</field>
+            <field name="view_id" ref="view_capital_budget_tree"/>
+            <field name="domain">[('state', '=', 'approved')]</field>
+            <field name="context">{
+                'search_default_current_year': 1,
+                'group_by': ['department_id', 'month']
+            }</field>
+        </record>
+        <record id="view_financial_report_department_line_pivot" model="ir.ui.view">
+            <field name="name">financial.report.department.line.pivot</field>
+            <field name="model">financial.report.department.line</field>
+            <field name="arch" type="xml">
+                <pivot string="Chi phí theo phòng ban">
+                    <field name="department_id" type="row"/>
+                    <field name="report_id" type="col"/>
+                    <field name="asset_cost" type="measure"/>
+                    <field name="salary_cost" type="measure"/>
+                    <field name="total_cost" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+    </data>
+</odoo>
